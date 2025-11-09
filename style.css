@@ -1,0 +1,178 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f7f9fb;
+    --card: #ffffff;
+    --muted: #666;
+    --accent: #2b6ea3;
+    --accent-soft: #e6f0fa;
+    --danger: #ffebeb;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--bg);
+    color: #222;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Kontainer tengah */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: transparent;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+.header h1 {
+    margin: 6px 0;
+    font-size: 28px;
+    letter-spacing: 0.6px;
+}
+.header h2 {
+    margin: 0;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+/* Grid soal */
+.soal-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+/* Kartu tiap soal */
+.soal-card {
+    background: var(--card);
+    border: 1px solid #e0e6ea;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(30,30,30,0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.soal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(30,30,30,0.07);
+}
+
+/* Judul soal yang bisa di-click */
+.soal-title {
+    background: #f0f4f8;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin: 0 0 8px 0;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease;
+}
+.soal-title:hover {
+    background-color: var(--accent-soft);
+}
+
+/* Jawaban: default tampil, ada efek fade-in */
+.jawaban {
+    padding: 8px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #eef3f7;
+    transition: opacity 0.25s ease, max-height 0.3s ease;
+    opacity: 1;
+    max-height: 400px;
+    overflow: hidden;
+}
+
+/* Saat tersemebunyi (class ditambahkan oleh JS) */
+.jawaban.hidden {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border: 0;
+}
+
+/* Controls (tombol) */
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(43,110,163,0.18);
+}
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Sekunder (mode) */
+.btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+/* Mode berantakan */
+.mode-berantakan {
+    background: linear-gradient(180deg, #fff7f7, #fff) !important;
+}
+.mode-berantakan .soal-card {
+    transform: rotate(-1deg);
+    border-style: dashed;
+    background: #fff7f7;
+}
+.mode-berantakan .soal-title {
+    background: #ffecec;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* desktop dua kolom & tablet */
+@media screen and (min-width: 760px) {
+    .soal-grid {
+        grid-template-columns: 1fr 1fr; /* dua kolom jika cukup lebar */
+    }
+}
+
+/* Desktop */
+@media screen and (min-width: 1024px) {
+    body {
+        padding: 40px;
+    }
+    .container {
+        max-width: 1100px;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 420px) {
+    .header h1 { font-size: 20px; }
+    .header h2 { font-size: 13px; }
+    .btn { width: 100%; }
+}
